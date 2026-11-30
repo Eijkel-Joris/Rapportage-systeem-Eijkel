@@ -19,7 +19,7 @@ end $$;
 -- Schone lei binnen de testtransactie (wordt teruggedraaid): seed-data telt niet mee.
 truncate public.audit_log, public.organisaties, public.gebruikers, public.projecten,
          public.projectleden, public.project_intern, public.aanleg_posten, public.aanleg_post_prijzen,
-         public.contactpersonen cascade;
+         public.contactpersonen, public.registraties, public.fotos, public.meerminderwerk, public.opleverpunten cascade;
 
 -- Organisaties
 insert into public.organisaties (id, naam, type) values

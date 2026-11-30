@@ -21,6 +21,12 @@ export type Database = {
       foreignKeyName: "aanleg_post_prijzen_post_id_fkey"
       columns: ["post_id"]
 isOneToOne: true
+      referencedRelation: "aanleg_post_voortgang"
+      referencedColumns: ["post_id"]
+    },{
+      foreignKeyName: "aanleg_post_prijzen_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: true
       referencedRelation: "aanleg_posten"
       referencedColumns: ["id"]
     }
@@ -53,14 +59,14 @@ isOneToOne: false
                   ]
                 },"app_instellingen": {
                   Row: {
-                    "bedrijfsnaam": string,"gewijzigd_op": string,"id": number,"max_licenties": NonNullable<Json>,"mfa_verplicht_beheer": boolean,"wijzigen_tot_tijd": string
+                    "bedrijfsnaam": string,"gewijzigd_op": string,"id": number,"max_licenties": NonNullable<Json>,"mfa_verplicht_beheer": boolean,"wijzigen_tot_tijd": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "bedrijfsnaam"?: string,"gewijzigd_op"?: string,"id"?: number,"max_licenties"?: NonNullable<Json>,"mfa_verplicht_beheer"?: boolean,"wijzigen_tot_tijd"?: string
+                    "bedrijfsnaam"?: string,"gewijzigd_op"?: string,"id"?: number,"max_licenties"?: NonNullable<Json>,"mfa_verplicht_beheer"?: boolean,"wijzigen_tot_tijd"?: string | null
                   }
                   Update: {
-                    "bedrijfsnaam"?: string,"gewijzigd_op"?: string,"id"?: number,"max_licenties"?: NonNullable<Json>,"mfa_verplicht_beheer"?: boolean,"wijzigen_tot_tijd"?: string
+                    "bedrijfsnaam"?: string,"gewijzigd_op"?: string,"id"?: number,"max_licenties"?: NonNullable<Json>,"mfa_verplicht_beheer"?: boolean,"wijzigen_tot_tijd"?: string | null
                   }
                   Relationships: [
                     
@@ -119,6 +125,74 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"fotos": {
+                  Row: {
+                    "aangemaakt_op": string,"bijschrift": string | null,"breedte": number | null,"bytes": number | null,"client_id": string,"gebruiker_id": string,"genomen_op": string | null,"gewijzigd_op": string,"hoogte": number | null,"id": string,"inspectie_score_id": string | null,"locatie": unknown,"meerminderwerk_id": string | null,"opleverpunt_id": string | null,"pad": string,"post_id": string | null,"project_id": string,"registratie_id": string | null,"thumb_pad": string,"werkzaamheid_id": string | null,"zichtbaar_opdrachtgever": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aangemaakt_op"?: string,"bijschrift"?: string | null,"breedte"?: number | null,"bytes"?: number | null,"client_id": string,"gebruiker_id": string,"genomen_op"?: string | null,"gewijzigd_op"?: string,"hoogte"?: number | null,"id"?: string,"inspectie_score_id"?: string | null,"locatie"?: unknown,"meerminderwerk_id"?: string | null,"opleverpunt_id"?: string | null,"pad": string,"post_id"?: string | null,"project_id": string,"registratie_id"?: string | null,"thumb_pad": string,"werkzaamheid_id"?: string | null,"zichtbaar_opdrachtgever"?: boolean
+                  }
+                  Update: {
+                    "aangemaakt_op"?: string,"bijschrift"?: string | null,"breedte"?: number | null,"bytes"?: number | null,"client_id"?: string,"gebruiker_id"?: string,"genomen_op"?: string | null,"gewijzigd_op"?: string,"hoogte"?: number | null,"id"?: string,"inspectie_score_id"?: string | null,"locatie"?: unknown,"meerminderwerk_id"?: string | null,"opleverpunt_id"?: string | null,"pad"?: string,"post_id"?: string | null,"project_id"?: string,"registratie_id"?: string | null,"thumb_pad"?: string,"werkzaamheid_id"?: string | null,"zichtbaar_opdrachtgever"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fotos_gebruiker_id_fkey"
+      columns: ["gebruiker_id"]
+isOneToOne: false
+      referencedRelation: "gebruikers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fotos_inspectie_score_id_fkey"
+      columns: ["inspectie_score_id"]
+isOneToOne: false
+      referencedRelation: "inspectie_scores"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fotos_meerminderwerk_id_fkey"
+      columns: ["meerminderwerk_id"]
+isOneToOne: false
+      referencedRelation: "meerminderwerk"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fotos_opleverpunt_id_fkey"
+      columns: ["opleverpunt_id"]
+isOneToOne: false
+      referencedRelation: "opleverpunten"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fotos_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "aanleg_post_voortgang"
+      referencedColumns: ["post_id"]
+    },{
+      foreignKeyName: "fotos_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "aanleg_posten"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fotos_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projecten"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fotos_registratie_id_fkey"
+      columns: ["registratie_id"]
+isOneToOne: false
+      referencedRelation: "registraties"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fotos_werkzaamheid_id_fkey"
+      columns: ["werkzaamheid_id"]
+isOneToOne: false
+      referencedRelation: "onderhoud_werkzaamheden"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"gebruikers": {
                   Row: {
                     "aangemaakt_op": string,"actief": boolean,"email": string | null,"geanonimiseerd_op": string | null,"gedeactiveerd_op": string | null,"gewijzigd_op": string,"id": string,"laatst_ingelogd_op": string | null,"naam": string,"organisatie_id": string,"rol": Database["public"]['Enums']["app_rol"],"telefoon": string | null
@@ -136,6 +210,196 @@ isOneToOne: false
       columns: ["organisatie_id"]
 isOneToOne: false
       referencedRelation: "organisaties"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"inspectie_scores": {
+                  Row: {
+                    "afwijking": string | null,"gebied_id": string,"gemeten": Database["public"]['Enums']["beeldkwaliteit"],"herstelactie": string | null,"hersteld_op": string | null,"id": string,"inspectie_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "afwijking"?: string | null,"gebied_id": string,"gemeten": Database["public"]['Enums']["beeldkwaliteit"],"herstelactie"?: string | null,"hersteld_op"?: string | null,"id"?: string,"inspectie_id": string
+                  }
+                  Update: {
+                    "afwijking"?: string | null,"gebied_id"?: string,"gemeten"?: Database["public"]['Enums']["beeldkwaliteit"],"herstelactie"?: string | null,"hersteld_op"?: string | null,"id"?: string,"inspectie_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "inspectie_scores_gebied_id_fkey"
+      columns: ["gebied_id"]
+isOneToOne: false
+      referencedRelation: "onderhoud_gebieden"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "inspectie_scores_inspectie_id_fkey"
+      columns: ["inspectie_id"]
+isOneToOne: false
+      referencedRelation: "inspecties"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"inspecties": {
+                  Row: {
+                    "aangemaakt_op": string,"datum": string,"gewijzigd_op": string,"id": string,"inspecteur_id": string | null,"omschrijving": string | null,"project_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aangemaakt_op"?: string,"datum": string,"gewijzigd_op"?: string,"id"?: string,"inspecteur_id"?: string | null,"omschrijving"?: string | null,"project_id": string
+                  }
+                  Update: {
+                    "aangemaakt_op"?: string,"datum"?: string,"gewijzigd_op"?: string,"id"?: string,"inspecteur_id"?: string | null,"omschrijving"?: string | null,"project_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "inspecties_inspecteur_id_fkey"
+      columns: ["inspecteur_id"]
+isOneToOne: false
+      referencedRelation: "gebruikers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "inspecties_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projecten"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"meerminderwerk": {
+                  Row: {
+                    "aangemaakt_op": string,"bedrag": number | null,"besloten_op": string | null,"eenheid": string | null,"gewijzigd_op": string,"hoeveelheid": number | null,"id": string,"nummer": number | null,"omschrijving": string,"project_id": string,"soort": Database["public"]['Enums']["mmw_soort"],"status": Database["public"]['Enums']["mmw_status"],"toelichting": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aangemaakt_op"?: string,"bedrag"?: number | null,"besloten_op"?: string | null,"eenheid"?: string | null,"gewijzigd_op"?: string,"hoeveelheid"?: number | null,"id"?: string,"nummer"?: number | null,"omschrijving": string,"project_id": string,"soort"?: Database["public"]['Enums']["mmw_soort"],"status"?: Database["public"]['Enums']["mmw_status"],"toelichting"?: string | null
+                  }
+                  Update: {
+                    "aangemaakt_op"?: string,"bedrag"?: number | null,"besloten_op"?: string | null,"eenheid"?: string | null,"gewijzigd_op"?: string,"hoeveelheid"?: number | null,"id"?: string,"nummer"?: number | null,"omschrijving"?: string,"project_id"?: string,"soort"?: Database["public"]['Enums']["mmw_soort"],"status"?: Database["public"]['Enums']["mmw_status"],"toelichting"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "meerminderwerk_eenheid_fkey"
+      columns: ["eenheid"]
+isOneToOne: false
+      referencedRelation: "eenheden"
+      referencedColumns: ["code"]
+    },{
+      foreignKeyName: "meerminderwerk_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projecten"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"onderhoud_contracten": {
+                  Row: {
+                    "contractnummer": string | null,"einddatum": string,"gewijzigd_op": string,"omschrijving": string | null,"project_id": string,"startdatum": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "contractnummer"?: string | null,"einddatum": string,"gewijzigd_op"?: string,"omschrijving"?: string | null,"project_id": string,"startdatum": string
+                  }
+                  Update: {
+                    "contractnummer"?: string | null,"einddatum"?: string,"gewijzigd_op"?: string,"omschrijving"?: string | null,"project_id"?: string,"startdatum"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "onderhoud_contracten_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: true
+      referencedRelation: "projecten"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"onderhoud_gebieden": {
+                  Row: {
+                    "aangemaakt_op": string,"beeldkwaliteit": Database["public"]['Enums']["beeldkwaliteit"],"code": string,"geometrie": unknown,"gewijzigd_op": string,"id": string,"naam": string,"oppervlakte_m2": number | null,"project_id": string,"volgorde": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aangemaakt_op"?: string,"beeldkwaliteit"?: Database["public"]['Enums']["beeldkwaliteit"],"code": string,"geometrie"?: unknown,"gewijzigd_op"?: string,"id"?: string,"naam": string,"oppervlakte_m2"?: number | null,"project_id": string,"volgorde"?: number
+                  }
+                  Update: {
+                    "aangemaakt_op"?: string,"beeldkwaliteit"?: Database["public"]['Enums']["beeldkwaliteit"],"code"?: string,"geometrie"?: unknown,"gewijzigd_op"?: string,"id"?: string,"naam"?: string,"oppervlakte_m2"?: number | null,"project_id"?: string,"volgorde"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "onderhoud_gebieden_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projecten"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"onderhoud_werkzaamheden": {
+                  Row: {
+                    "aangemaakt_op": string,"actief": boolean,"code": string,"eenheid": string,"frequentie_per_jaar": number,"gebied_id": string | null,"gewijzigd_op": string,"hoeveelheid": number,"id": string,"maanden": (number)[],"omschrijving": string,"project_id": string,"volgorde": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aangemaakt_op"?: string,"actief"?: boolean,"code": string,"eenheid": string,"frequentie_per_jaar": number,"gebied_id"?: string | null,"gewijzigd_op"?: string,"hoeveelheid"?: number,"id"?: string,"maanden"?: (number)[],"omschrijving": string,"project_id": string,"volgorde"?: number
+                  }
+                  Update: {
+                    "aangemaakt_op"?: string,"actief"?: boolean,"code"?: string,"eenheid"?: string,"frequentie_per_jaar"?: number,"gebied_id"?: string | null,"gewijzigd_op"?: string,"hoeveelheid"?: number,"id"?: string,"maanden"?: (number)[],"omschrijving"?: string,"project_id"?: string,"volgorde"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "onderhoud_werkzaamheden_eenheid_fkey"
+      columns: ["eenheid"]
+isOneToOne: false
+      referencedRelation: "eenheden"
+      referencedColumns: ["code"]
+    },{
+      foreignKeyName: "onderhoud_werkzaamheden_gebied_id_fkey"
+      columns: ["gebied_id"]
+isOneToOne: false
+      referencedRelation: "onderhoud_gebieden"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "onderhoud_werkzaamheden_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projecten"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"onderhoud_werkzaamheid_prijzen": {
+                  Row: {
+                    "gewijzigd_op": string,"prijs_per_keer": number,"werkzaamheid_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "gewijzigd_op"?: string,"prijs_per_keer": number,"werkzaamheid_id": string
+                  }
+                  Update: {
+                    "gewijzigd_op"?: string,"prijs_per_keer"?: number,"werkzaamheid_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "onderhoud_werkzaamheid_prijzen_werkzaamheid_id_fkey"
+      columns: ["werkzaamheid_id"]
+isOneToOne: true
+      referencedRelation: "onderhoud_werkzaamheden"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"opleverpunten": {
+                  Row: {
+                    "aangemaakt_op": string,"gereed_op": string | null,"gewijzigd_op": string,"id": string,"locatie": unknown,"locatie_omschrijving": string | null,"nummer": number | null,"omschrijving": string,"project_id": string,"status": Database["public"]['Enums']["opleverpunt_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aangemaakt_op"?: string,"gereed_op"?: string | null,"gewijzigd_op"?: string,"id"?: string,"locatie"?: unknown,"locatie_omschrijving"?: string | null,"nummer"?: number | null,"omschrijving": string,"project_id": string,"status"?: Database["public"]['Enums']["opleverpunt_status"]
+                  }
+                  Update: {
+                    "aangemaakt_op"?: string,"gereed_op"?: string | null,"gewijzigd_op"?: string,"id"?: string,"locatie"?: unknown,"locatie_omschrijving"?: string | null,"nummer"?: number | null,"omschrijving"?: string,"project_id"?: string,"status"?: Database["public"]['Enums']["opleverpunt_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "opleverpunten_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projecten"
       referencedColumns: ["id"]
     }
                   ]
@@ -225,18 +489,232 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"registratie_hoeveelheden": {
+                  Row: {
+                    "eenheid": string | null,"hoeveelheid": number,"id": string,"opmerking": string | null,"post_id": string,"registratie_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "eenheid"?: string | null,"hoeveelheid": number,"id"?: string,"opmerking"?: string | null,"post_id": string,"registratie_id": string
+                  }
+                  Update: {
+                    "eenheid"?: string | null,"hoeveelheid"?: number,"id"?: string,"opmerking"?: string | null,"post_id"?: string,"registratie_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "registratie_hoeveelheden_eenheid_fkey"
+      columns: ["eenheid"]
+isOneToOne: false
+      referencedRelation: "eenheden"
+      referencedColumns: ["code"]
+    },{
+      foreignKeyName: "registratie_hoeveelheden_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "aanleg_post_voortgang"
+      referencedColumns: ["post_id"]
+    },{
+      foreignKeyName: "registratie_hoeveelheden_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "aanleg_posten"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "registratie_hoeveelheden_registratie_id_fkey"
+      columns: ["registratie_id"]
+isOneToOne: false
+      referencedRelation: "registraties"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"registratie_materialen": {
+                  Row: {
+                    "eenheid": string,"hoeveelheid": number,"id": string,"omschrijving": string,"registratie_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "eenheid": string,"hoeveelheid": number,"id"?: string,"omschrijving": string,"registratie_id": string
+                  }
+                  Update: {
+                    "eenheid"?: string,"hoeveelheid"?: number,"id"?: string,"omschrijving"?: string,"registratie_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "registratie_materialen_eenheid_fkey"
+      columns: ["eenheid"]
+isOneToOne: false
+      referencedRelation: "eenheden"
+      referencedColumns: ["code"]
+    },{
+      foreignKeyName: "registratie_materialen_registratie_id_fkey"
+      columns: ["registratie_id"]
+isOneToOne: false
+      referencedRelation: "registraties"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"registratie_materieel": {
+                  Row: {
+                    "id": string,"omschrijving": string,"registratie_id": string,"uren": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"omschrijving": string,"registratie_id": string,"uren"?: number | null
+                  }
+                  Update: {
+                    "id"?: string,"omschrijving"?: string,"registratie_id"?: string,"uren"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "registratie_materieel_registratie_id_fkey"
+      columns: ["registratie_id"]
+isOneToOne: false
+      referencedRelation: "registraties"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"registratie_uren": {
+                  Row: {
+                    "gebruiker_id": string,"registratie_id": string,"uren": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "gebruiker_id": string,"registratie_id": string,"uren": number
+                  }
+                  Update: {
+                    "gebruiker_id"?: string,"registratie_id"?: string,"uren"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "registratie_uren_gebruiker_id_fkey"
+      columns: ["gebruiker_id"]
+isOneToOne: false
+      referencedRelation: "gebruikers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "registratie_uren_registratie_id_fkey"
+      columns: ["registratie_id"]
+isOneToOne: false
+      referencedRelation: "registraties"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"registraties": {
+                  Row: {
+                    "aangemaakt_op": string,"client_id": string,"datum": string,"gebruiker_id": string,"gewijzigd_op": string,"goedgekeurd_door": string | null,"goedgekeurd_op": string | null,"id": string,"ingediend_op": string | null,"notitie": string | null,"ploeg": string | null,"project_id": string,"status": Database["public"]['Enums']["registratie_status"],"vergrendeld_op": string | null,"weer": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aangemaakt_op"?: string,"client_id": string,"datum": string,"gebruiker_id": string,"gewijzigd_op"?: string,"goedgekeurd_door"?: string | null,"goedgekeurd_op"?: string | null,"id"?: string,"ingediend_op"?: string | null,"notitie"?: string | null,"ploeg"?: string | null,"project_id": string,"status"?: Database["public"]['Enums']["registratie_status"],"vergrendeld_op"?: string | null,"weer"?: string | null
+                  }
+                  Update: {
+                    "aangemaakt_op"?: string,"client_id"?: string,"datum"?: string,"gebruiker_id"?: string,"gewijzigd_op"?: string,"goedgekeurd_door"?: string | null,"goedgekeurd_op"?: string | null,"id"?: string,"ingediend_op"?: string | null,"notitie"?: string | null,"ploeg"?: string | null,"project_id"?: string,"status"?: Database["public"]['Enums']["registratie_status"],"vergrendeld_op"?: string | null,"weer"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "registraties_gebruiker_id_fkey"
+      columns: ["gebruiker_id"]
+isOneToOne: false
+      referencedRelation: "gebruikers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "registraties_goedgekeurd_door_fkey"
+      columns: ["goedgekeurd_door"]
+isOneToOne: false
+      referencedRelation: "gebruikers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "registraties_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projecten"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"uitvoeringen": {
+                  Row: {
+                    "aantal_keer": number,"hoeveelheid": number | null,"id": string,"opmerking": string | null,"registratie_id": string,"werkzaamheid_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aantal_keer"?: number,"hoeveelheid"?: number | null,"id"?: string,"opmerking"?: string | null,"registratie_id": string,"werkzaamheid_id": string
+                  }
+                  Update: {
+                    "aantal_keer"?: number,"hoeveelheid"?: number | null,"id"?: string,"opmerking"?: string | null,"registratie_id"?: string,"werkzaamheid_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "uitvoeringen_registratie_id_fkey"
+      columns: ["registratie_id"]
+isOneToOne: false
+      referencedRelation: "registraties"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "uitvoeringen_werkzaamheid_id_fkey"
+      columns: ["werkzaamheid_id"]
+isOneToOne: false
+      referencedRelation: "onderhoud_werkzaamheden"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
-            [_ in never]: never
+            "aanleg_post_voortgang": {
+                  Row: {
+                    "begrote_hoeveelheid": number,"code": string,"deelgebied": string | null,"eenheid": string,"fase": string | null,"goedgekeurd": number | null,"ingediend": number | null,"omschrijving": string,"post_id": string,"project_id": string,"volgorde": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "aanleg_posten_eenheid_fkey"
+      columns: ["eenheid"]
+isOneToOne: false
+      referencedRelation: "eenheden"
+      referencedColumns: ["code"]
+    },{
+      foreignKeyName: "aanleg_posten_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projecten"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"onderhoud_uitvoering_per_maand": {
+                  Row: {
+                    "goedgekeurd_keer": number | null,"ingediend_keer": number | null,"maand": string | null,"project_id": string,"werkzaamheid_id": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "onderhoud_werkzaamheden_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projecten"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "uitvoeringen_werkzaamheid_id_fkey"
+      columns: ["werkzaamheid_id"]
+isOneToOne: false
+      referencedRelation: "onderhoud_werkzaamheden"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
           }
           Functions: {
             "anonimiseer_gebruiker":
 { Args: { "p_gebruiker": string }; Returns: undefined
+                           },
+"registratie_opslaan":
+{ Args: { "p": Json }; Returns: string
+                           },
+"vergrendel_week":
+{ Args: { "p_maandag": string,"p_project": string }; Returns: number
                            }
           }
           Enums: {
-            "app_rol": "beheerder"|"hovenier"|"opdrachtgever","organisatie_type": "eigen"|"opdrachtgever"|"onderaannemer","project_status": "voorbereiding"|"in_uitvoering"|"opgeleverd"|"in_onderhoud"|"afgesloten","project_type": "aanleg"|"onderhoud"
+            "app_rol": "beheerder"|"hovenier"|"opdrachtgever","beeldkwaliteit": "A+"|"A"|"B"|"C"|"D","mmw_soort": "meerwerk"|"minderwerk","mmw_status": "aangevraagd"|"akkoord"|"afgewezen","opleverpunt_status": "open"|"in_behandeling"|"gereed","organisatie_type": "eigen"|"opdrachtgever"|"onderaannemer","project_status": "voorbereiding"|"in_uitvoering"|"opgeleverd"|"in_onderhoud"|"afgesloten","project_type": "aanleg"|"onderhoud","registratie_status": "concept"|"ingediend"|"goedgekeurd"|"vergrendeld"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -352,7 +830,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "app_rol": ["beheerder", "hovenier", "opdrachtgever"],"organisatie_type": ["eigen", "opdrachtgever", "onderaannemer"],"project_status": ["voorbereiding", "in_uitvoering", "opgeleverd", "in_onderhoud", "afgesloten"],"project_type": ["aanleg", "onderhoud"]
+            "app_rol": ["beheerder", "hovenier", "opdrachtgever"],"beeldkwaliteit": ["A+", "A", "B", "C", "D"],"mmw_soort": ["meerwerk", "minderwerk"],"mmw_status": ["aangevraagd", "akkoord", "afgewezen"],"opleverpunt_status": ["open", "in_behandeling", "gereed"],"organisatie_type": ["eigen", "opdrachtgever", "onderaannemer"],"project_status": ["voorbereiding", "in_uitvoering", "opgeleverd", "in_onderhoud", "afgesloten"],"project_type": ["aanleg", "onderhoud"],"registratie_status": ["concept", "ingediend", "goedgekeurd", "vergrendeld"]
           }
         }
 } as const
