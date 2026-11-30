@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { ChevronRight, MapPin } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { Badge } from "@/components/ui/badge";
+import { PakketLader } from "@/components/veld/pakket-lader";
+import { SwRegistratie } from "@/components/veld/sw-registratie";
 
 export const metadata: Metadata = { title: "Mijn projecten" };
 
@@ -11,13 +13,16 @@ export default async function VeldStart() {
   // RLS levert alleen projecten waaraan deze hovenier is toegewezen.
   const { data: projecten, error } = await supabase
     .from("projecten")
-    .select("id, nummer, naam, type, plaats, adres, status")
+    .select("id, nummer, naam, type, plaats, adres, status, registraties(count)")
     .neq("status", "afgesloten")
     .order("nummer");
   if (error) throw error;
+  const ids = (projecten ?? []).map((p) => p.id);
 
   return (
     <>
+      <PakketLader projectIds={ids} />
+      <SwRegistratie warm={ids.flatMap((id) => [`/veld/project/${id}`, `/veld/project/${id}/registratie`])} />
       <h1 className="mb-4 text-2xl font-semibold">Mijn projecten</h1>
       <ul className="grid gap-3" data-testid="mijn-projecten">
         {(projecten ?? []).map((p) => (

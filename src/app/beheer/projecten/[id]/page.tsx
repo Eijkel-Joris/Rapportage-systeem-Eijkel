@@ -1,10 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { NativeSelect } from "@/components/ui/native-select";
-import { PaginaKop } from "@/components/pagina-kop";
 import { ActieFormulier, ActieKnop, Veld } from "@/components/actie-formulier";
 import { ProjectVelden } from "../project-velden";
 import { projectKeuzelijsten } from "../keuzelijsten";
@@ -32,11 +30,6 @@ export default async function ProjectPagina({ params }: PageProps<"/beheer/proje
 
   return (
     <>
-      <PaginaKop titel={`${project.nummer} · ${project.naam}`}>
-        <Link href="/beheer/projecten" className="text-sm underline">
-          Terug naar projecten
-        </Link>
-      </PaginaKop>
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
         <Card>
           <CardHeader>
