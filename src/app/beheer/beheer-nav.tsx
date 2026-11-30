@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { usePathname } from "next/navigation";
-import { Building2, FolderKanban, History, LayoutDashboard, Users } from "lucide-react";
+import { Building2, ClipboardCheck, FolderKanban, History, LayoutDashboard, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
   { href: "/beheer", label: "Dashboard", icoon: LayoutDashboard, exact: true },
   { href: "/beheer/projecten", label: "Projecten", icoon: FolderKanban },
+  { href: "/beheer/registraties", label: "Registraties", icoon: ClipboardCheck },
   { href: "/beheer/opdrachtgevers", label: "Opdrachtgevers", icoon: Building2 },
   { href: "/beheer/gebruikers", label: "Gebruikers & licenties", icoon: Users },
   { href: "/beheer/audit", label: "Auditlog", icoon: History },

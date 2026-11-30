@@ -9,18 +9,20 @@ export default defineConfig({
   use: {
     baseURL: "http://localhost:3000",
     locale: "nl-NL",
+    actionTimeout: 15_000,
+    navigationTimeout: 30_000,
     timezoneId: "Europe/Amsterdam",
     // Optioneel: vaste browser (bijv. in CI-containers met een voorgeïnstalleerde Chromium).
     launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: /veld\./ },
-    { name: "telefoon", use: { ...devices["Pixel 7"] }, testMatch: /veld\./ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
   ],
   webServer: {
-    command: "pnpm dev",
+    // Productiebuild: de service worker (offline) is alleen in productie actief.
+    command: process.env.E2E_DEV ? "pnpm dev" : "pnpm build && pnpm start",
     url: "http://localhost:3000/inloggen",
-    reuseExistingServer: true,
-    timeout: 120_000,
+    reuseExistingServer: !process.env.CI,
+    timeout: 240_000,
   },
 });

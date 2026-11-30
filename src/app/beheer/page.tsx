@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function BeheerDashboard() {
   const supabase = await createClient();
-  const [projecten, gebruikers, audit] = await Promise.all([
+  const [projecten, gebruikers, audit, teBeoordelen] = await Promise.all([
     supabase.from("projecten").select("type, status"),
     supabase.from("gebruikers").select("rol, actief"),
     supabase
@@ -17,15 +17,16 @@ export default async function BeheerDashboard() {
       .select("id, tijdstip, tabel, actie, gebruiker:gebruikers(naam)")
       .order("tijdstip", { ascending: false })
       .limit(8),
+    supabase.from("registraties").select("id", { count: "exact", head: true }).eq("status", "ingediend"),
   ]);
 
   const actief = (projecten.data ?? []).filter((p) => p.status !== "afgesloten");
   const licenties = (gebruikers.data ?? []).filter((g) => g.actief);
 
   const tegels = [
+    { titel: "Wacht op goedkeuring", waarde: teBeoordelen.count ?? 0, href: "/beheer/registraties" },
     { titel: "Actieve projecten", waarde: actief.length, href: "/beheer/projecten" },
     { titel: "Aanleg", waarde: actief.filter((p) => p.type === "aanleg").length, href: "/beheer/projecten" },
-    { titel: "Onderhoud", waarde: actief.filter((p) => p.type === "onderhoud").length, href: "/beheer/projecten" },
     { titel: "Actieve licenties", waarde: licenties.length, href: "/beheer/gebruikers" },
   ];
 
@@ -48,7 +49,7 @@ export default async function BeheerDashboard() {
         <CardHeader>
           <CardTitle>Recente wijzigingen</CardTitle>
           <CardDescription>
-            Registraties ter goedkeuring en voortgangssignalen volgen in fase 2 en 6.{" "}
+            Voortgangssignalen (overschrijding, achterstand) volgen in fase 6.{" "}
             <Link href="/beheer/audit" className="underline">
               Volledig auditlog
             </Link>

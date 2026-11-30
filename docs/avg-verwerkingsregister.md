@@ -14,7 +14,9 @@
 | Verwerkers | Supabase Inc. (database, opslag, auth – regio EU Frankfurt, DPA afsluiten), Vercel Inc. (hosting – functies in regio `fra1`, DPA), Resend (e-mail, DPA), hostingpartij DWG-worker (EU-regio). |
 | Doorgifte buiten EER | Data-opslag in de EU. Verwerkers zijn VS-bedrijven: DPA + EU-U.S. Data Privacy Framework / SCC's vastleggen. |
 | Bewaartermijn | Projectdossier: 7 jaar na afsluiten (fiscale bewaarplicht). Auditlog: 7 jaar. Accounts: direct deactiveren bij uit dienst; anonimiseren uiterlijk 3 maanden later. |
-| Beveiliging | RLS per rol in de database, 2FA voor beheerders, magic link (geen wachtwoorden), foto's alleen via signed URL's (fase 2), TLS, auditlog, point-in-time recovery. |
+| Beveiliging | RLS per rol in de database, 2FA voor beheerders, magic link (geen wachtwoorden), foto's in een privé bucket en alleen via signed URL's (1 uur geldig), TLS, auditlog, point-in-time recovery. |
+| Lokale opslag (telefoon) | De veld-app bewaart niet-verzonden registraties en foto's tijdelijk in de browser (IndexedDB) en cachet projectpagina's. Na verzending worden ze lokaal verwijderd; bij uitloggen wordt alle lokale data gewist. |
+| Foto's | Locatie (GPS) wordt opgeslagen als RD-coördinaat van de werklocatie. Medewerkers kiezen per foto of de opdrachtgever hem mag zien; de beheerder kan dat aanpassen. Vermijd herkenbare personen op foto's. |
 | Rechten betrokkenen | Inzage/correctie via beheerder. Verwijderen = anonimiseren (`/beheer/gebruikers/<id>` → "Verwijderen en anonimiseren"): naam, e-mail en telefoon worden gewist, ook uit het auditlog; het Auth-account wordt verwijderd; registraties blijven onder een anonieme naam. |
 
 ## Technische uitwerking anonimiseren

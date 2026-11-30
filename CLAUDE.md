@@ -46,6 +46,24 @@ in RLS**; de UI-checks zijn alleen voor gebruiksgemak.
 - Service role (`src/lib/supabase/admin.ts`) **alleen** voor: gebruikers aanmaken/blokkeren/verwijderen in Auth, seed, cron,
   deellinks. Nooit voor gewone CRUD vanuit de UI.
 
+### Registraties en offline (veld-app)
+
+- `registraties` (dagrapport) met regels in `registratie_uren`, `registratie_materieel`, `registratie_materialen`,
+  `registratie_hoeveelheden` (aanleg-posten) en `uitvoeringen` (onderhoudswerkzaamheden). Status:
+  `concept → ingediend → goedgekeurd → vergrendeld` (trigger `app.controleer_registratie`; alleen beheer keurt goed/vergrendelt).
+- De veld-app schrijft **altijd via de RPC `registratie_opslaan(jsonb)`** (security invoker → RLS geldt), idempotent op
+  `client_id`. Zo kan dezelfde registratie veilig vaker gesynchroniseerd worden.
+- Offline: `src/lib/veld/wachtrij.ts` (IndexedDB via `idb`): stores `registraties`, `fotos` (Blobs) en `pakketten`
+  (projectgegevens om offline te registreren). Sync bij laden, bij `online`-event en elke minuut; foto's na hun registratie.
+- Service worker `public/sw.js` (alleen productie, of `NEXT_PUBLIC_SW=1`): cache-first voor `/_next/static`, network-first
+  met cache-fallback voor `/veld`-pagina's en RSC; `warm`-bericht laadt projectpagina's + hun scripts voor.
+  Bij uitloggen in de veld-app worden IndexedDB en caches gewist.
+- Foto's: client-side gecomprimeerd (max. 2000 px JPEG + thumbnail 400 px), EXIF-tijd en -GPS → RD
+  (`src/lib/geo/rd.ts`, proj4). Privé bucket `fotos`, pad `<project_id>/<client_id>.jpg`; lezen via signed URL's
+  (`src/lib/fotos.ts`). Storage-leesrecht volgt de RLS van `public.fotos`.
+- Voortgang: views `aanleg_post_voortgang` en `onderhoud_uitvoering_per_maand` (security_invoker). Berekeningen
+  (percentages, overschrijding >10 %, planning per frequentie/maand) in `src/lib/berekeningen/*`, unit-getest.
+
 ### Auditlog
 
 `public.audit_log` wordt gevuld door de generieke trigger `app.audit_trigger()` (wie = `auth.uid()`, wat, wanneer,
@@ -95,7 +113,8 @@ pnpm db:reset          # migraties opnieuw + seed (scripts/seed.ts)
 pnpm dev               # http://localhost:3000
 pnpm test              # Vitest unit tests
 pnpm test:rls          # pgTAP RLS-tests (supabase test db)
-pnpm test:e2e          # Playwright (start zelf dev-server; vereist lokale Supabase + `pnpm db:reset`)
+pnpm test:e2e          # Playwright tegen een productiebuild (service worker actief); vereist lokale Supabase + `pnpm db:reset`
+                       # sneller tijdens ontwikkelen: E2E_DEV=1 pnpm test:e2e (zonder offline-tests van de service worker)
                        # eigen Chromium gebruiken: PW_CHROMIUM_PATH=/pad/naar/chrome pnpm test:e2e
 pnpm typecheck && pnpm lint
 ```
@@ -151,3 +170,18 @@ Lokale mail (magic links): Mailpit op http://127.0.0.1:54324.
 13. **Mailrate lokaal** opgehoogd (`rate_limit.email_sent = 200`). In productie loopt Auth-mail via eigen SMTP (Resend)
     met een passende limiet – zie `docs/deploy.md` (fase 6).
 14. **Next 16 Cache Components blijven aan** (worden in de volgende major standaard); zie Conventies.
+15. **403 komt rechtstreeks uit de proxy** (zelfstandige HTML): een rewrite naar een voorgerenderde pagina gaf in productie
+    HTTP 200.
+16. **Wijzigtermijn** telt vanaf de dag van *aanmaken* (niet de registratiedatum), zodat een offline gemaakte registratie van
+    gisteren vandaag nog te corrigeren is. `app_instellingen.wijzigen_tot_tijd = null` → wijzigen tot goedkeuring.
+17. **Notitie van een registratie** is na goedkeuring zichtbaar voor de opdrachtgever (de beheerder kan haar bij goedkeuren
+    aanpassen). Interne projectnotities blijven in `project_intern`.
+18. **Meer-/minderwerk** is zichtbaar voor de opdrachtgever (incl. bedrag: nodig om akkoord te geven), niet voor hoveniers.
+19. **Hovenier mag opleverpunten gereedmelden** (alleen de status; trigger bewaakt overige velden).
+20. **Onderhoudsplanning**: de jaarfrequentie wordt gelijk verdeeld over de gekozen maanden; gedeeltelijke maanden naar rato.
+    "Achter" bij een tekort van meer dan 1 keer of 10 %.
+21. **Voortgang per fase** wordt gewogen naar begrote waarde (hoeveelheid × prijs) als alle prijzen bekend zijn, anders het
+    gemiddelde van de (op 100 % afgetopte) postpercentages.
+22. **Posten-import**: `.xlsx` (read-excel-file) en `.csv` (papaparse, scheidingsteken automatisch). Upsert op
+    project + code: opnieuw importeren werkt bestaande posten bij. SheetJS bewust niet gebruikt (npm-versie verouderd).
+23. **RD-conversie met proj4 + 7-parameter-transformatie** (±1 m); voor landmeetkundige precisie is RDNAPTRANS™ nodig.
