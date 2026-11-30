@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="nl">
+  <body style="font-family: Arial, Helvetica, sans-serif; color: #1f2d1f; background: #f4f6f2; padding: 24px">
+    <table role="presentation" width="100%" style="max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 8px; padding: 24px">
+      <tr>
+        <td>
+          <h1 style="font-size: 20px; margin: 0 0 16px">Inloggen bij Eijkelboom</h1>
+          <p style="font-size: 16px; line-height: 1.5">Klik op de knop om in te loggen. De link is 1 uur geldig en werkt één keer.</p>
+          <p style="margin: 24px 0">
+            <a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email"
+               style="background: #2f6b2f; color: #ffffff; text-decoration: none; padding: 14px 22px; border-radius: 6px; font-size: 16px; display: inline-block">
+              Inloggen
+            </a>
+          </p>
+          <p style="font-size: 16px; line-height: 1.5">Werk je in de app op je telefoon? Vul dan deze code in:</p>
+          <p style="font-size: 28px; letter-spacing: 6px; font-weight: bold; margin: 8px 0 24px">{{ .Token }}</p>
+          <p style="font-size: 13px; color: #5b6b5b">Heb je dit niet aangevraagd? Dan kun je deze e-mail negeren.</p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
